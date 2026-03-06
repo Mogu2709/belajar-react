@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CDN REACT -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- COMPILER -->
+     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <title>PROPS REFACTOR | MENINMPA KOMPONEN YANG ADA</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // MENGAMBIL ELEMENT
+        const container = document.getElementById('root');
+        const root = ReactDOM.createRoot(container);
+
+        // KOMPONEN
+        function Header({author}){
+            return (<h1>Selamat datang, {author? author:'AKARBIT'}</h1>)
+        }
+
+        // PROPS (MENGGUNAKAN KOMPONEN DINAMIS)
+        function HomePage(){
+            // STATES DAN HOOKS
+            const [likes, setLikes] = React.useState(0);
+
+            function handleClick(){
+                setLikes(likes + 1);
+            }
+            
+            // array
+            const students = ['MOGU','OGU','GAGU'];
+            return (
+                <>
+                    <Header author = "MOGU"/>
+
+                    <ul>
+                        {
+                            students.map((student) => (
+                                <li key={student}>{student}</li> //menggunakan property key untuk unique key 
+                            ))
+                        }
+                    </ul>
+                    <button onClick={handleClick}>like ({likes})</button>
+                </>
+            )
+        }
+        
+        root.render(<HomePage />);
+    </script>
+</body>
+</html>
